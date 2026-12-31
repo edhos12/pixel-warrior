@@ -14,6 +14,7 @@ import { loadSave, saveGame } from './save.js';
 const enemySpritePaths=[...ENEMIES.map(e=>e.asset),BOSS.asset];
 const spriteImages=[...HEROES.map(()=>null),...enemySpritePaths.map(src=>{const img=new Image();img.src=src;return img;})];
 const heroNormalImages={},heroAwakenImages={};
+const backgroundImage=new Image();backgroundImage.src='./assets/backgrounds/japanese-town-night.webp';
 HEROES.forEach(h=>{const normal=new Image();normal.src=h.assetNormal;heroNormalImages[h.id]=normal;const awaken=new Image();awaken.src=h.assetAwaken;heroAwakenImages[h.id]=awaken;});
 const heroDefs=HEROES;
 const enemyTypes=ENEMIES;
@@ -32,16 +33,23 @@ function layoutPositions(){
 }
 function resizeCanvas(){
  const stage=document.getElementById('stage'),rect=stage.getBoundingClientRect();
- W=Math.max(320,rect.width);H=Math.max(320,rect.height);portrait=H>W;
+ W=Math.max(320,rect.width);H=Math.max(320,rect.height);portrait=H>W;document.documentElement.dataset.orientation=portrait?'portrait':'landscape';
  const dpr=Math.min(window.devicePixelRatio||1,2);
  canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);canvas.dataset.dpr=dpr;
  unit=clamp(Math.min(W,H)/420,.72,1.35);fxScale=unit;
  charH=clamp(Math.min(W,H)*(portrait?.30:.34),92,168);
  layoutPositions();
 }
-window.addEventListener('resize',resizeCanvas);
-window.addEventListener('orientationchange',()=>setTimeout(resizeCanvas,80));
-if(window.visualViewport)window.visualViewport.addEventListener('resize',resizeCanvas);
+let resizeQueued=false;
+function queueResizeCanvas(){
+ if(resizeQueued)return;resizeQueued=true;
+ requestAnimationFrame(()=>{resizeQueued=false;resizeCanvas();setTimeout(resizeCanvas,90);setTimeout(resizeCanvas,280);});
+}
+window.addEventListener('resize',queueResizeCanvas);
+window.addEventListener('orientationchange',queueResizeCanvas);
+screen.orientation?.addEventListener?.('change',queueResizeCanvas);
+document.addEventListener('fullscreenchange',queueResizeCanvas);
+if(window.visualViewport)window.visualViewport.addEventListener('resize',queueResizeCanvas);
 
 const save=loadSave();
 let wave=save.wave||1,best=save.best||1,gems=save.gems??500,diamonds=save.diamonds??165549,coins=save.coins||0;
@@ -221,31 +229,18 @@ function levelCheck(){
 
 function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));}
 function drawBackground(){
- const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2b0d1d');g.addColorStop(.62,'#4a1420');g.addColorStop(1,'#5b2a1c');
- ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
- const floorY=portrait?H*.36:H*.62,bg=clamp(Math.min(W,H)/390,.72,1.55);
- const buildingW=250*bg,step=205*bg,count=Math.ceil(W/step)+2;
- for(let i=0;i<count;i++){
-  const x=i*step-80*bg,y=(portrait?H*.16:H*.10)+(i%2)*30*bg,w=buildingW,h=Math.max(220*bg,floorY-y+70*bg);
-  rect(x,y,w,h,i%2?'#3a101d':'#471522');
-  ctx.fillStyle='#1c0812';ctx.beginPath();ctx.moveTo(x-28*bg,y+18*bg);ctx.lineTo(x+w/2,y-58*bg);ctx.lineTo(x+w+28*bg,y+18*bg);ctx.lineTo(x+w-5*bg,y+42*bg);ctx.lineTo(x+5*bg,y+42*bg);ctx.closePath();ctx.fill();
-  for(let r=0;r<3;r++)for(let c=0;c<3;c++){
-   const wx=x+(28+c*72)*bg,wy=y+(58+r*86)*bg;
-   if(wy+58*bg>floorY+45*bg)continue;
-   rect(wx,wy,48*bg,58*bg,'#20101a');rect(wx+5*bg,wy+5*bg,38*bg,48*bg,(r+c+i)%3?'#f59e0b':'#fde68a');
-   rect(wx+22*bg,wy+5*bg,4*bg,48*bg,'#7c2d12');rect(wx+5*bg,wy+27*bg,38*bg,4*bg,'#7c2d12');
-  }
+ if(backgroundImage.complete&&backgroundImage.naturalWidth){
+  const scale=Math.max(W/backgroundImage.naturalWidth,H/backgroundImage.naturalHeight);
+  const w=backgroundImage.naturalWidth*scale,h=backgroundImage.naturalHeight*scale;
+  const x=(W-w)/2,y=portrait?(H-h)*.18:(H-h)/2;
+  ctx.drawImage(backgroundImage,x,y,w,h);
+  const shade=ctx.createLinearGradient(0,0,0,H);
+  shade.addColorStop(0,'rgba(5,8,28,.18)');shade.addColorStop(.58,'rgba(5,8,28,0)');shade.addColorStop(1,'rgba(20,8,4,.20)');
+  ctx.fillStyle=shade;ctx.fillRect(0,0,W,H);
+  return;
  }
- ctx.fillStyle='#2b0d16';
- for(let i=0;i<9;i++){rect(W*.59+i*34*bg,floorY-15*bg-i*24*bg,150*bg,18*bg,'#35121d');rect(105*bg+i*30*bg,floorY-i*20*bg,130*bg,16*bg,'#35121d');}
- rect(0,floorY-80*bg,W,24*bg,'#1f0a12');
- for(let x=0;x<W;x+=64*bg)rect(x,floorY-80*bg,8*bg,92*bg,'#2b0d16');
- const fg=ctx.createLinearGradient(0,floorY,0,H);fg.addColorStop(0,'#7c3f27');fg.addColorStop(1,'#3f1d16');ctx.fillStyle=fg;ctx.fillRect(0,floorY,W,H-floorY);
- ctx.strokeStyle='rgba(0,0,0,.28)';ctx.lineWidth=Math.max(2,3*bg);
- for(let y=floorY+30*bg;y<H;y+=42*bg){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
- for(let x=-200*bg;x<W+200*bg;x+=110*bg){ctx.beginPath();ctx.moveTo(x,H);ctx.lineTo(x+260*bg,floorY);ctx.stroke();}
- const lanterns=Math.max(4,Math.ceil(W/(155*bg)));
- for(let i=0;i<lanterns;i++){const x=(95+i*155)*bg,y=(portrait?H*.20:H*.16)+Math.sin(time*2+i)*4*bg;rect(x,y,5*bg,34*bg,'#111827');ctx.fillStyle=i%2?'#f97316':'#facc15';ctx.beginPath();ctx.ellipse(x+3*bg,y+48*bg,17*bg,24*bg,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='rgba(255,220,120,.16)';ctx.beginPath();ctx.arc(x+3*bg,y+48*bg,48*bg,0,Math.PI*2);ctx.fill();}
+ const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#101a3d');g.addColorStop(.62,'#33204a');g.addColorStop(1,'#5b2a1c');
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
 }
 function drawCharacter(x,y,opt){
  const s=opt.scale||1,dir=opt.dir||1,bob=Math.sin(time*7+(opt.phase||0))*3;
@@ -432,7 +427,7 @@ function updateCards(){
 function updateUI(){
  $('waveNum').textContent=wave;$('bestWave').textContent=best;
  $('bossText').textContent=wave%5===0?'BOSS NOW!':'BOSS IN '+(5-wave%5);
- $('gems').textContent=fmt(gems);$('diamonds').textContent=fmt(diamonds);
+ $('gems').textContent=fmt(gems);const coinsTop=$('coinsTop');if(coinsTop)coinsTop.textContent=fmt(coins);
  $('playerLv').textContent=playerLv;$('xpText').textContent=fmt(xp)+' / '+fmt(xpNeed)+' XP';
  $('xpFill').style.width=clamp(xp/xpNeed*100,0,100)+'%';
  $('power').textContent=fmt(heroes.reduce((s,h)=>s+h.atk*8+h.maxHp*.35,0));
@@ -440,8 +435,8 @@ function updateUI(){
  updateCards();
 }
 
-$('fullBtn').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen({navigationUI:'hide'});setTimeout(resizeCanvas,120);}catch(e){toast('Browser ini belum mengizinkan layar penuh');}};
-$('pauseBtn').onclick=()=>{paused=!paused;$('pauseBtn').textContent=paused?'RESUME':'PAUSE';};
+$('fullBtn').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else{await document.documentElement.requestFullscreen({navigationUI:'hide'});try{screen.orientation?.unlock?.();}catch{}}queueResizeCanvas();}catch(e){toast('Browser ini belum mengizinkan layar penuh');}};
+$('pauseBtn').onclick=()=>{paused=!paused;$('pauseBtn').textContent=paused?'▶ LANJUT':'❚❚  PAUSE';};
 $('speedBtn').onclick=()=>{speed=speed===1?2:speed===2?3:1;$('speedBtn').innerHTML='≫&nbsp; '+speed+'×';toast('Kecepatan '+speed+'×');};
 $('autoBtn').onclick=()=>{auto=!auto;$('autoBtn').classList.toggle('off',!auto);toast(auto?'AUTO skill menyala':'AUTO skill mati — klik kartu hero untuk skill');};
 $('plusBtn').onclick=()=>{gems+=50;toast('+50 ◆ bonus CEO');updateUI();persist();};
