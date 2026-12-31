@@ -6,17 +6,17 @@
 <meta name="theme-color" content="#09040d">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Pixel Warrior</title>
-<link rel="stylesheet" href="./css/style.css?v=20261231-ui42">
+<link rel="stylesheet" href="./css/style.css?v=20261231-ui5">
 </head>
 <body>
 <main id="stage">
 <canvas id="game" width="1280" height="720"></canvas>
-<div class="compass" aria-hidden="true"><span>✦</span></div>
+<div class="compass" aria-hidden="true"><img src="./assets/icons/compass.webp" alt=""></div>
 
 <section class="topbar">
   <div class="panel levelbox"><div class="lv">Lv <span id="playerLv">13</span></div><div class="xpwrap"><div class="xptext" id="xpText">2.199 / 2.513 XP</div><div class="xpbar"><div class="xpfill" id="xpFill"></div></div></div></div>
   <div class="panel wavebox"><div class="wave">WAVE <span id="waveNum">1</span></div><div class="wavesub"><span>BEST <span id="bestWave">1</span></span><span class="bosssoon" id="bossText">BOSS IN 4</span><span>🔥 <span id="power">10.984</span></span></div></div>
-  <div class="panel currency"><span class="money"><i class="money-icon diamond-icon">💎</i><span id="gems">500</span></span><span class="money"><i class="money-icon coin-icon">🪙</i><span id="coinsTop">0</span></span><button class="plus" id="plusBtn" aria-label="Tambah mata uang">+</button></div>
+  <div class="panel currency"><span class="money"><img class="money-icon" src="./assets/icons/diamond.webp" alt=""><span id="gems">500</span></span><span class="money"><img class="money-icon" src="./assets/icons/coin.webp" alt=""><span id="coinsTop">0</span></span><button class="plus" id="plusBtn" aria-label="Tambah mata uang"><img src="./assets/icons/plus.webp" alt=""></button></div>
 </section>
 
 <section class="controls">
@@ -24,29 +24,29 @@
 </section>
 
 <nav class="side">
-  <button class="play" data-menu="Play"><span class="icon">⚔</span><span class="side-label">ADVENTURE</span></button>
-  <button class="heroesb" data-menu="Heroes"><span class="icon">🐾</span><span class="side-label">SQUAD</span><i class="dot">1</i></button>
-  <button class="bagb" data-menu="Bag"><span class="icon">🧰</span><span class="side-label">VAULT</span></button>
-  <button class="petsb" data-menu="Pets"><span class="icon">◆</span><span class="side-label">FAMILIARS</span></button>
-  <button class="guildb" data-menu="Guild"><span class="icon">🪽</span><span class="side-label">CLAN</span></button>
-  <button class="moreb" data-menu="More"><span class="icon">⚖</span><span class="side-label">BAZAAR</span></button>
-  <button class="shopb" data-menu="Shop"><span class="icon">📖</span><span class="side-label">TOME</span></button>
+  <button class="play" data-menu="Play" aria-label="ADVENTURE"><img class="menu-img" src="./assets/icons/adventure.webp" alt="ADVENTURE"></button>
+  <button class="heroesb" data-menu="Heroes" aria-label="SQUAD"><img class="menu-img" src="./assets/icons/squad.webp" alt="SQUAD"><i class="dot">1</i></button>
+  <button class="bagb" data-menu="Bag" aria-label="VAULT"><img class="menu-img" src="./assets/icons/vault.webp" alt="VAULT"></button>
+  <button class="petsb" data-menu="Pets" aria-label="FAMILIARS"><img class="menu-img" src="./assets/icons/familiars.webp" alt="FAMILIARS"></button>
+  <button class="guildb" data-menu="Guild" aria-label="CLAN"><img class="menu-img" src="./assets/icons/clan.webp" alt="CLAN"></button>
+  <button class="moreb" data-menu="More" aria-label="BAZAAR"><img class="menu-img" src="./assets/icons/bazaar.webp" alt="BAZAAR"></button>
+  <button class="shopb" data-menu="Shop" aria-label="TOME"><img class="menu-img" src="./assets/icons/tome.webp" alt="TOME"></button>
 </nav>
 
 <section class="rightinfo">
-  <div class="panel players">👥 PLAYERS <b>3</b></div>
-  <div class="panel stats">📊 STATS&nbsp;⌄</div>
+  <div class="panel players"><img class="mini-icon" src="./assets/icons/players.webp" alt=""> PLAYERS <b>3</b></div>
+  <div class="panel stats"><img class="mini-icon" src="./assets/icons/stats.webp" alt=""> STATS&nbsp;⌄</div>
 </section>
 <div class="panel friends">👥 FRIENDS&nbsp;&nbsp;<span>+0%</span>&nbsp;<b>◆</b></div>
 
 <section class="cards" id="cards"></section>
-<button class="summon" id="summonBtn"><span class="orb">◆</span><br>SUMMON<small>100 ◆ • LIMITED!</small></button>
+<button class="summon" id="summonBtn"><img class="orb-img" src="./assets/icons/summon-crystal.webp" alt=""><br>SUMMON<small>100 ◆ • LIMITED!</small></button>
 <div class="banner" id="banner"></div>
 <div class="toast" id="toast"></div>
 
 <div class="modal" id="modal"><div class="modalbox"><h2 id="modalTitle"></h2><div id="modalBody"></div><button id="modalClose">TUTUP</button></div></div>
 </main>
 
-<script type="module" src="./js/main.js?v=20261231-ui42"></script>
+<script type="module" src="./js/main.js?v=20261231-ui5"></script>
 </body>
 </html>
