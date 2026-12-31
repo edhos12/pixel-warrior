@@ -14,7 +14,7 @@ import { loadSave, saveGame } from './save.js';
 const enemySpritePaths=[...ENEMIES.map(e=>e.asset),BOSS.asset];
 const spriteImages=[...HEROES.map(()=>null),...enemySpritePaths.map(src=>{const img=new Image();img.src=src;return img;})];
 const heroNormalImages={},heroAwakenImages={};
-const backgroundImage=new Image();backgroundImage.onload=()=>queueResizeCanvas();backgroundImage.src='./assets/backgrounds/japanese-town-night.webp';
+const backgroundImage=new Image();backgroundImage.onload=()=>queueResizeCanvas();backgroundImage.src='./assets/backgrounds/japanese-town-night.webp?v=20261231-ui4';
 HEROES.forEach(h=>{const normal=new Image();normal.src=h.assetNormal;heroNormalImages[h.id]=normal;const awaken=new Image();awaken.src=h.assetAwaken;heroAwakenImages[h.id]=awaken;});
 const heroDefs=HEROES;
 const enemyTypes=ENEMIES;
@@ -26,9 +26,9 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rand=(a,b)=>a+Math.random()*(b-a);
 const fmt=n=>Math.floor(n).toLocaleString('id-ID');
 function layoutPositions(){
- const heroSlots=portrait?[[.22,.51],[.42,.58],[.31,.43],[.16,.61]]:[[.18,.68],[.31,.75],[.25,.61],[.12,.75]];
+ const heroSlots=portrait?[[.24,.52],[.43,.59],[.34,.43],[.17,.62]]:[[.17,.72],[.27,.76],[.36,.72],[.22,.64]];
  heroes.forEach((h,i)=>{h.homeX=W*heroSlots[i][0];h.homeY=H*heroSlots[i][1];if(!h.attackAnim){h.x=h.homeX;h.y=h.homeY;}});
- const enemySlots=portrait?[[.69,.44],[.85,.51],[.69,.59],[.87,.63],[.58,.52],[.58,.64],[.79,.38],[.76,.68]]:[[.68,.61],[.80,.68],[.68,.76],[.88,.60],[.88,.76],[.59,.68],[.59,.76],[.76,.55]];
+ const enemySlots=portrait?[[.69,.44],[.85,.51],[.69,.59],[.87,.63],[.58,.52],[.58,.64],[.79,.38],[.76,.68]]:[[.67,.70],[.78,.75],[.88,.70],[.72,.62],[.84,.62],[.62,.76],[.92,.76],[.78,.56]];
  enemies.forEach((e,i)=>{const slot=e.boss?(portrait?[.76,.55]:[.79,.70]):enemySlots[i%enemySlots.length];e.homeX=W*slot[0];e.homeY=H*slot[1];e.x=e.homeX;e.y=e.homeY;});
 }
 function resizeCanvas(){
@@ -37,7 +37,7 @@ function resizeCanvas(){
  const dpr=Math.min(window.devicePixelRatio||1,2);
  canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);canvas.dataset.dpr=dpr;canvas.style.width=W+'px';canvas.style.height=H+'px';
  unit=clamp(Math.min(W,H)/420,.72,1.35);fxScale=unit;
- charH=clamp(Math.min(W,H)*(portrait?.30:.34),92,168);
+ charH=clamp(Math.min(W,H)*(portrait?.28:.31),88,150);
  layoutPositions();
 }
 let resizeQueued=false;
@@ -79,6 +79,7 @@ let toastTimer;
 function toast(text){const t=$('toast');t.textContent=text;t.style.opacity=1;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.opacity=0,2200);}
 
 function spawnWave(){
+ heroes.forEach(h=>{if(h.dead||h.hp<h.maxHp*.35){h.dead=false;h.hp=Math.max(h.hp,h.maxHp*.35);}});
  enemies=[];projectiles=[];
  const bossWave=wave%5===0;
  const count=bossWave?3:Math.min(3+Math.ceil(wave/2),8);
@@ -367,7 +368,7 @@ function draw(){
  for(const u of units){
   const o=u.o;
   if(u.kind==='hero'){
-   if(o.dead)ctx.globalAlpha=.35;
+   if(o.dead)ctx.globalAlpha=.55;
    if(!drawSprite(o.id,o.x,o.y,charH,1,o.attackAnim,o.hurt,o.id*1.7,o.displayAwaken?heroAwakenImages[o.characterId]:heroNormalImages[o.characterId],o.displayAwaken))drawCharacter(o.x,o.y,{...o,dir:1,phase:o.id*1.7,hat:o.id===0,scale:charH/158});
    ctx.globalAlpha=1;hpBar(o.x,o.y-charH-10*unit,74*unit,o.hp,o.maxHp,'#22c55e');
   }else{
