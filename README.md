@@ -1,6 +1,6 @@
 # Pixel Warrior
 
-Game hero pixel untuk browser dan HP. Tampilan vertikal maupun horizontal memenuhi layar.
+Game hero pixel untuk browser dan HP dengan 30 karakter, masing-masing mempunyai tampilan normal dan awaken. Tampilan vertikal maupun horizontal memenuhi layar.
 
 ## Struktur file
 
@@ -10,6 +10,7 @@ Game hero pixel untuk browser dan HP. Tampilan vertikal maupun horizontal memenu
 - `js/save.js` — penyimpanan progres dan pity di browser.
 - `data/characters.js` — hero, musuh, boss, rarity, status limited, role, serta asset normal/awaken.
 - `data/roles.js` — daftar role: Healer, Tank, Archer, Mage, Warrior, Assassin.
+- `data/rarity.js` — rarity bintang: 1 Common, 2 Uncommon, 3 Rare, 4 Epic, 5 Legend, 6 Mythic, 7 Divine.
 - `data/skills.js` — nama, efek, damage, target, dan heal skill.
 - `data/items.js` — item, armor, senjata, dan material.
 - `data/events.js` — event dan hadiah event.
@@ -30,3 +31,7 @@ Ubah file sesuai bagiannya. Misalnya karakter limited baru ditambah di
 `featuredHeroId` di `data/summon.js` diisi id karakter tersebut.
 
 Setiap hero mempunyai dua tampilan dari karakter yang sama: normal dan awaken. Tombol lihat normal/awaken ada di menu Heroes.
+
+Menu Heroes menampilkan 30 karakter. Pilih Slot 1–4, lalu tekan Masuk Slot pada karakter untuk mengganti tim battle.
+
+Duplikat dari summon menambah level dan progres bintang; bintang maksimum 7 Divine.
