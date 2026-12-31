@@ -1,12 +1,12 @@
 // Konfigurasi banner summon dan pity karakter limited.
-// Saat karakter limited dibuat, isi featuredHeroId dengan id dari data/characters.js.
+// Karakter limited unggulan banner ini: Chronomancer.
 export const SUMMON_BANNER = {
   id:'banner-awal',
-  name:'Banner Awal Pixel Warrior',
+  name:'Banner Limited Chronomancer',
   cost:100,
-  featuredHeroId:null,
+  featuredHeroId:'chronomancer',
   hardPity:80,
   softPityStart:65,
-  featuredRate:.006,
-  rates:{ SSR:.03, SR:.17, R:.80 }
+  featuredRate:.005,
+  rates:{ 1:.45, 2:.30, 3:.15, 4:.06, 5:.025, 6:.01, 7:.005 }
 };
