@@ -37,3 +37,5 @@ Menu Heroes menampilkan 30 karakter. Pilih Slot 1–4, lalu tekan Masuk Slot pad
 Duplikat dari summon menambah level dan progres bintang; bintang maksimum 7 Divine.
 
 Tampilan memakai background kota penginapan fantasi original di `assets/backgrounds/japanese-town-night.webp` dan UI steampunk-fantasy Pixel Warrior.
+
+Layar mendukung putaran vertikal dan horizontal; canvas dan UI menyesuaikan ukuran viewport saat orientasi berubah.
