@@ -14,7 +14,7 @@ import { loadSave, saveGame } from './save.js';
 const enemySpritePaths=[...ENEMIES.map(e=>e.asset),BOSS.asset];
 const spriteImages=[...HEROES.map(()=>null),...enemySpritePaths.map(src=>{const img=new Image();img.src=src;return img;})];
 const heroNormalImages={},heroAwakenImages={};
-const backgroundImage=new Image();backgroundImage.src='./assets/backgrounds/japanese-town-night.webp';
+const backgroundImage=new Image();backgroundImage.onload=()=>queueResizeCanvas();backgroundImage.src='./assets/backgrounds/japanese-town-night.webp';
 HEROES.forEach(h=>{const normal=new Image();normal.src=h.assetNormal;heroNormalImages[h.id]=normal;const awaken=new Image();awaken.src=h.assetAwaken;heroAwakenImages[h.id]=awaken;});
 const heroDefs=HEROES;
 const enemyTypes=ENEMIES;
@@ -35,7 +35,7 @@ function resizeCanvas(){
  const stage=document.getElementById('stage'),rect=stage.getBoundingClientRect();
  W=Math.max(320,rect.width);H=Math.max(320,rect.height);portrait=H>W;document.documentElement.dataset.orientation=portrait?'portrait':'landscape';
  const dpr=Math.min(window.devicePixelRatio||1,2);
- canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);canvas.dataset.dpr=dpr;
+ canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);canvas.dataset.dpr=dpr;canvas.style.width=W+'px';canvas.style.height=H+'px';
  unit=clamp(Math.min(W,H)/420,.72,1.35);fxScale=unit;
  charH=clamp(Math.min(W,H)*(portrait?.30:.34),92,168);
  layoutPositions();
@@ -233,7 +233,7 @@ function drawBackground(){
   const scale=Math.max(W/backgroundImage.naturalWidth,H/backgroundImage.naturalHeight);
   const w=backgroundImage.naturalWidth*scale,h=backgroundImage.naturalHeight*scale;
   const x=(W-w)/2,y=portrait?(H-h)*.18:(H-h)/2;
-  ctx.drawImage(backgroundImage,x,y,w,h);
+  ctx.imageSmoothingEnabled=true;ctx.drawImage(backgroundImage,x,y,w,h);ctx.imageSmoothingEnabled=false;
   const shade=ctx.createLinearGradient(0,0,0,H);
   shade.addColorStop(0,'rgba(5,8,28,.18)');shade.addColorStop(.58,'rgba(5,8,28,0)');shade.addColorStop(1,'rgba(20,8,4,.20)');
   ctx.fillStyle=shade;ctx.fillRect(0,0,W,H);

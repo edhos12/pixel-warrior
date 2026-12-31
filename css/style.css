@@ -173,3 +173,9 @@ html,body,#stage{width:100dvw;height:100dvh;min-width:100dvw;min-height:100dvh}
 canvas{width:100dvw;height:100dvh}
 @media (orientation:portrait){#stage{container-type:size}.cards{grid-template-columns:1fr 1fr}.side{flex-direction:column}}
 @media (orientation:landscape){#stage{container-type:size}.cards{grid-template-columns:repeat(4,1fr)}.side{flex-direction:column}}
+
+/* Canvas visibility fix: background also lives on stage as a safe fallback */
+#stage{padding:0;background-color:#0b1230;background-image:url('../assets/backgrounds/japanese-town-night.webp');background-size:cover;background-position:center center;background-repeat:no-repeat}
+canvas#game{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%;background:transparent}
+.topbar,.controls,.side,.rightinfo,.friends,.cards,.summon,.compass{z-index:10}
+.banner{z-index:12}.toast{z-index:13}.modal{z-index:20}
