@@ -1,6 +1,7 @@
 'use strict';
 import { HEROES, ENEMIES, BOSS } from '../data/characters.js';
 import { ROLES } from '../data/roles.js';
+import { RARITY_TIERS, rarityOf } from '../data/rarity.js';
 import { SKILLS } from '../data/skills.js';
 import { ITEMS } from '../data/items.js';
 import { EVENTS } from '../data/events.js';
@@ -10,9 +11,10 @@ import { SUMMON_BANNER } from '../data/summon.js';
 import { performSummon } from '../systems/summon-system.js';
 import { loadSave, saveGame } from './save.js';
 
-const spritePaths=[...HEROES.map(h=>h.assetNormal),...ENEMIES.map(e=>e.asset),BOSS.asset];
-const spriteImages=spritePaths.map(src=>{const img=new Image();img.src=src;return img;});
-const awakenImages=HEROES.map(h=>{const img=new Image();img.src=h.assetAwaken;return img;});
+const enemySpritePaths=[...ENEMIES.map(e=>e.asset),BOSS.asset];
+const spriteImages=[...HEROES.map(()=>null),...enemySpritePaths.map(src=>{const img=new Image();img.src=src;return img;})];
+const heroNormalImages={},heroAwakenImages={};
+HEROES.forEach(h=>{const normal=new Image();normal.src=h.assetNormal;heroNormalImages[h.id]=normal;const awaken=new Image();awaken.src=h.assetAwaken;heroAwakenImages[h.id]=awaken;});
 const heroDefs=HEROES;
 const enemyTypes=ENEMIES;
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
@@ -46,13 +48,24 @@ let wave=save.wave||1,best=save.best||1,gems=save.gems??500,diamonds=save.diamon
 let xp=save.xp||2199,playerLv=save.playerLv||13,xpNeed=2513;
 let pity=save.pity||0,totalSummons=save.totalSummons||0;
 let awakenDisplay=save.awakenDisplay||{};
+let teamIds=Array.isArray(save.teamIds)&&save.teamIds.length===4?save.teamIds:['raka-api','mira-pasang','seno-bayang','bimo-rimba'];
+let rosterProgress=save.rosterProgress||{};
+let selectedTeamSlot=0;
 let paused=false,speed=1,auto=true,between=1.2,shake=0,time=0;
 
-let heroes=heroDefs.map((d,i)=>({...d,characterId:d.id,id:i,displayAwaken:!!awakenDisplay[d.id],hp:d.maxHp,homeX:d.x,homeY:d.y,cool:rand(.1,.7),skill:rand(20,70),attackAnim:0,hurt:0,dead:false}));
 let enemies=[],projectiles=[],particles=[],floaters=[],effects=[],flash=0;
+let roster=heroDefs.map(d=>{const pr=rosterProgress[d.id]||{};return {...d,characterId:d.id,lv:pr.lv||d.lv,atk:pr.atk||d.atk,maxHp:pr.maxHp||d.maxHp,stars:pr.stars||d.stars,starProgress:pr.starProgress||0,displayAwaken:!!awakenDisplay[d.id]};});
+let heroes=[];
+function makeActiveHeroes(keepState=false){
+ const old={};heroes.forEach(h=>old[h.characterId]={hpRatio:h.maxHp?h.hp/h.maxHp:1,skill:h.skill,dead:h.dead});
+ heroes=teamIds.map((id,i)=>{const d=roster.find(h=>h.id===id)||roster[i];const st=keepState?old[d.id]:null;
+  return {...d,characterId:d.id,id:i,displayAwaken:!!awakenDisplay[d.id],hp:st?Math.max(1,d.maxHp*st.hpRatio):d.maxHp,homeX:0,homeY:0,x:0,y:0,cool:rand(.1,.7),skill:st?st.skill:rand(20,70),attackAnim:0,hurt:0,dead:st?!!st.dead:false};});
+ layoutPositions();
+}
+makeActiveHeroes();
 
 
-function persist(){saveGame({wave,best,gems,diamonds,coins,xp,playerLv,pity,totalSummons,awakenDisplay});}
+function persist(){roster.forEach(h=>rosterProgress[h.id]={lv:h.lv,atk:h.atk,maxHp:h.maxHp,stars:h.stars,starProgress:h.starProgress||0});saveGame({wave,best,gems,diamonds,coins,xp,playerLv,pity,totalSummons,awakenDisplay,teamIds,rosterProgress});}
 function banner(text,ms=1300){const b=$('banner');b.textContent=text;b.style.opacity=1;clearTimeout(b._t);b._t=setTimeout(()=>b.style.opacity=0,ms);}
 let toastTimer;
 function toast(text){const t=$('toast');t.textContent=text;t.style.opacity=1;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.opacity=0,2200);}
@@ -128,8 +141,15 @@ function useSkill(h){
  h.skill=0;h.attackAnim=.45;
  const skill=SKILLS[h.skillId];if(h.skillId==='ledakan-bara'){banner(skill.icon+' '+skill.name.toUpperCase()+'!',900);shake=9;enemies.slice().forEach((e,i)=>{addEffect('meteor',e.x,e.y-charH*.38,skill.color,{life:.95,delay:i*.09,size:1.5});shoot(h,e,h.atk*skill.multiplier,skill.color,skill.kind,true,null,true);});}
  if(h.skillId==='gelombang-beku'){banner(skill.icon+' '+skill.name.toUpperCase()+'!',900);addEffect('beam',h.x+45*unit,h.y-charH*.52,'#7dd3fc',{life:.8,size:1.6,target:nearestEnemy(h.x,h.y)});enemies.slice().forEach((e,i)=>{addEffect('iceSpikes',e.x,e.y+38,'#7dd3fc',{life:1.05,delay:i*.07,size:1.45});shoot(h,e,h.atk*skill.multiplier,skill.color,skill.kind,false,skill.effect,true);});}
- if(h.skillId==='tebasan-bayang'){banner(skill.icon+' '+skill.name.toUpperCase()+'!',900);addEffect('clone',h.x,h.y,skill.color,{life:.85,size:1.25,sprite:h.id});enemies.filter(e=>e.hp>0).sort((a,b)=>b.hp-a.hp).slice(0,skill.targets).forEach((e,i)=>{addEffect('slashX',e.x,e.y-charH*.38,'#c4b5fd',{life:.65,delay:i*.1,size:1.7});shoot(h,e,h.atk*skill.multiplier,skill.color,skill.kind,true,null,true);});}
+ if(h.skillId==='tebasan-bayang'){banner(skill.icon+' '+skill.name.toUpperCase()+'!',900);addEffect('clone',h.x,h.y,skill.color,{life:.85,size:1.25,sprite:h.characterId});enemies.filter(e=>e.hp>0).sort((a,b)=>b.hp-a.hp).slice(0,skill.targets).forEach((e,i)=>{addEffect('slashX',e.x,e.y-charH*.38,'#c4b5fd',{life:.65,delay:i*.1,size:1.7});shoot(h,e,h.atk*skill.multiplier,skill.color,skill.kind,true,null,true);});}
  if(h.skillId==='pukulan-rimba'){banner(skill.icon+' '+skill.name.toUpperCase()+'!',900);aliveHeroes().forEach(a=>{a.hp=Math.min(a.maxHp,a.hp+a.maxHp*skill.healRatio);floaters.push({x:a.x,y:a.y-charH*.85,text:'+HP',color:'#86efac',life:1,vy:-35});addEffect('healBeam',a.x,a.y+35,skill.color,{life:1,size:1.25});burst(a.x,a.y-charH*.38,skill.color,18);});const e=nearestEnemy(h.x,h.y);if(e)shoot(h,e,h.atk*skill.multiplier,skill.color,skill.kind,false,null,true);}
+ if(!['ledakan-bara','gelombang-beku','tebasan-bayang','pukulan-rimba'].includes(h.skillId)){
+  banner(skill.icon+' '+skill.name.toUpperCase()+'!',950);shake=Math.max(shake,6);
+  if(skill.healRatio)aliveHeroes().forEach(a=>{a.hp=Math.min(a.maxHp,a.hp+a.maxHp*skill.healRatio);floaters.push({x:a.x,y:a.y-charH*.85,text:'+HP',color:'#86efac',life:1,vy:-35});addEffect('healBeam',a.x,a.y+35,skill.color,{life:1,size:1.2});});
+  let targets=enemies.filter(e=>e.hp>0);
+  if(skill.targets!=='all')targets=targets.sort((a,b)=>b.hp-a.hp).slice(0,skill.targets||1);
+  targets.forEach((e,i)=>{addEffect(skill.kind==='ice'?'iceSpikes':skill.kind==='dark'?'darkPillar':skill.kind==='leaf'?'tornado':'slashX',e.x,e.y-charH*.35,skill.color,{life:.9,delay:i*.07,size:1.45});shoot(h,e,h.atk*skill.multiplier,skill.color,skill.kind,skill.targets!== 'all',skill.effect||null,true);});
+ }
  updateCards();return true;
 }
 
@@ -148,8 +168,7 @@ function update(dt){
    if(target&&h.cool<=0){
     h.cool=h.rate;h.attackAnim=.28;
     const crit=Math.random()<.16,dmg=h.atk*rand(.88,1.14)*(crit?1.8:1);
-    const kinds=['fire','ice','dagger','leaf'];
-    shoot(h,target,dmg,h.color,kinds[h.id],crit);
+    shoot(h,target,dmg,h.color,SKILLS[h.skillId].kind,crit);
    }
    if(auto&&h.skill>=100)useSkill(h);
   }
@@ -326,7 +345,7 @@ function drawEffects(layer){
   }else if(e.type==='afterimage'||e.type==='clone'){
    ctx.globalAlpha=a*.42;ctx.fillStyle=e.color;
    for(const off of[-42,42]){ctx.beginPath();ctx.ellipse(off*z,-62*z,34*z,68*z,0,0,Math.PI*2);ctx.fill();}
-   if(e.type==='clone'&&spriteImages[e.sprite]?.complete){const img=spriteImages[e.sprite],h=158*z,w=h*img.naturalWidth/img.naturalHeight;ctx.globalAlpha=a*.38;ctx.drawImage(img,-w/2-48*z,-h,w,h);ctx.drawImage(img,-w/2+48*z,-h,w,h);}
+   if(e.type==='clone'&&heroNormalImages[e.sprite]?.complete){const img=heroNormalImages[e.sprite],h=158*z,w=h*img.naturalWidth/img.naturalHeight;ctx.globalAlpha=a*.38;ctx.drawImage(img,-w/2-48*z,-h,w,h);ctx.drawImage(img,-w/2+48*z,-h,w,h);}
   }else if(e.type==='tornado'){
    for(let i=0;i<7;i++){const yy=-i*22*z,rx=(58-i*5)*z*(0.65+t*.45);ctx.strokeStyle=i%2?'#bbf7d0':e.color;ctx.lineWidth=8*z;ctx.beginPath();ctx.ellipse(Math.sin(time*12+i)*10,yy,rx,15*z,0,0,Math.PI*2);ctx.stroke();}
   }else if(e.type==='meteor'){
@@ -354,7 +373,7 @@ function draw(){
   const o=u.o;
   if(u.kind==='hero'){
    if(o.dead)ctx.globalAlpha=.35;
-   if(!drawSprite(o.id,o.x,o.y,charH,1,o.attackAnim,o.hurt,o.id*1.7,o.displayAwaken?awakenImages[o.id]:null,o.displayAwaken))drawCharacter(o.x,o.y,{...o,dir:1,phase:o.id*1.7,hat:o.id===0,scale:charH/158});
+   if(!drawSprite(o.id,o.x,o.y,charH,1,o.attackAnim,o.hurt,o.id*1.7,o.displayAwaken?heroAwakenImages[o.characterId]:heroNormalImages[o.characterId],o.displayAwaken))drawCharacter(o.x,o.y,{...o,dir:1,phase:o.id*1.7,hat:o.id===0,scale:charH/158});
    ctx.globalAlpha=1;hpBar(o.x,o.y-charH-10*unit,74*unit,o.hp,o.maxHp,'#22c55e');
   }else{
    const spriteH=o.boss?charH*1.45:(o.cat?charH*.75:charH*.95);
@@ -390,7 +409,7 @@ function buildCards(){
   b.innerHTML=`<div class="portrait ${h.displayAwaken?'awaken':''}"><img alt="${h.name}" src="${h.displayAwaken?h.assetAwaken:h.assetNormal}"></div>
    <div class="hero-name">${h.element} ${h.name}<span class="hero-lv">Lv${h.lv}</span></div>
    <div class="hero-role">${ROLES[h.role].icon} ${ROLES[h.role].name}${h.subRole?' / '+ROLES[h.subRole].name:''} • ${h.displayAwaken?'✦ AWAKEN':'NORMAL'}</div>
-   <div class="stars">${'★'.repeat(h.stars)}${'☆'.repeat(5-h.stars)}</div>
+   <div class="stars" style="color:${rarityOf(h.stars).color}">${'★'.repeat(h.stars)}${'☆'.repeat(7-h.stars)} ${rarityOf(h.stars).name}</div>
    <div class="hpbar"><div class="hpfill"></div><div class="bartext"></div></div>
    <div class="skillbar"><div class="skillfill"></div><div class="bartext"></div></div>
    <div class="skilltext"></div>`;
@@ -429,11 +448,15 @@ $('plusBtn').onclick=()=>{gems+=50;toast('+50 ◆ bonus CEO');updateUI();persist
 $('summonBtn').onclick=()=>{
  if(gems<SUMMON_BANNER.cost){toast('◆ kurang. Menangkan wave / boss untuk dapat ◆');return;}
  gems-=SUMMON_BANNER.cost;
- const result=performSummon({heroes,banner:SUMMON_BANNER,pity});
+ const result=performSummon({heroes:roster,banner:SUMMON_BANNER,pity});
  pity=result.pity;totalSummons++;
- const h=heroes[result.heroIndex];
- h.lv++;h.atk=Math.floor(h.atk*1.12);h.maxHp=Math.floor(h.maxHp*1.08);h.hp=h.maxHp;h.skill=100;
- banner((result.guaranteed?'✦ PITY! ':'✦ ')+h.name+' NAIK Lv'+h.lv+'! ✦',1600);burst(h.x,h.y-charH*.55,'#fde68a',45);
+ const h=roster[result.heroIndex];
+ h.lv++;h.atk=Math.floor(h.atk*1.12);h.maxHp=Math.floor(h.maxHp*1.08);
+ let starUp=false;
+ if(h.stars<7){h.starProgress=(h.starProgress||0)+1;const need=h.stars+1;if(h.starProgress>=need){h.starProgress=0;h.stars++;starUp=true;h.atk=Math.floor(h.atk*1.15);h.maxHp=Math.floor(h.maxHp*1.12);}}
+ const active=heroes.find(x=>x.characterId===h.id);
+ if(active){active.lv=h.lv;active.atk=h.atk;active.maxHp=h.maxHp;active.stars=h.stars;active.starProgress=h.starProgress;active.hp=h.maxHp;active.skill=100;burst(active.x,active.y-charH*.55,'#fde68a',45);}
+ banner((result.guaranteed?'✦ PITY! ':'✦ ')+h.name+' '+h.stars+'★ '+rarityOf(h.stars).name+' Lv'+h.lv+(starUp?' — BINTANG NAIK!':'')+' ✦',1800);
  buildCards();updateUI();persist();
 };
 function openModal(title,body){$('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modal').classList.add('open');}
@@ -441,12 +464,19 @@ $('modalClose').onclick=()=>$('modal').classList.remove('open');
 document.querySelectorAll('[data-menu]').forEach(b=>b.onclick=()=>{
  const m=b.dataset.menu;
  if(m==='Play'){paused=false;$('pauseBtn').textContent='PAUSE';toast('Pertarungan berjalan!');return;}
- if(m==='Heroes'){openModal('HEROES CEO',heroes.map(h=>`<p>${h.element} <b>${h.name}</b> — ${ROLES[h.role].icon} ${ROLES[h.role].name}${h.subRole?' / '+ROLES[h.subRole].name:''} • ${h.rarity}${h.limited?' • LIMITED':''}<br>Lv${h.lv}, HP ${fmt(h.maxHp)}, ATK ${h.atk}<br>Skill: ${SKILLS[h.skillId].name}<br>Tampilan: <b>${h.displayAwaken?'✦ AWAKEN':'NORMAL'}</b> <button data-awaken="${h.characterId}">${h.displayAwaken?'Lihat Normal':'Lihat Awaken'}</button></p>`).join('')+'<p>Role tersedia: '+Object.values(ROLES).map(r=>r.icon+' '+r.name).join(' • ')+'</p>');
-  document.querySelectorAll('[data-awaken]').forEach(btn=>btn.onclick=()=>{const h=heroes.find(x=>x.characterId===btn.dataset.awaken);h.displayAwaken=!h.displayAwaken;awakenDisplay[h.characterId]=h.displayAwaken;persist();buildCards();document.querySelector('[data-menu="Heroes"]').click();});}
+ if(m==='Heroes'){
+  const slotButtons=teamIds.map((id,i)=>{const h=roster.find(x=>x.id===id);return `<button data-slot="${i}" class="${i===selectedTeamSlot?'selected':''}">Slot ${i+1}: ${h?h.name:id}</button>`;}).join(' ');
+  const cards=roster.map(h=>{const inTeam=teamIds.includes(h.id);const img=h.displayAwaken?h.assetAwaken:h.assetNormal;
+   return `<div class="roster-card ${inTeam?'in-team':''}"><img src="${img}" alt="${h.name}"><b>${h.no}. ${h.name}</b><span>${h.className} → ${h.awakenName}</span><span>${ROLES[h.role].icon} ${ROLES[h.role].name}${h.subRole?' / '+ROLES[h.subRole].name:''} • ${'★'.repeat(h.stars)} ${rarityOf(h.stars).name}${h.limited?' • LIMITED':''}</span><span>Lv${h.lv} • HP ${fmt(h.maxHp)} • ATK ${h.atk}</span><span>✦ ${SKILLS[h.skillId].name}</span><span>${h.displayAwaken?'✦ AWAKEN':'NORMAL'}${inTeam?' • DI TIM':''}</span><div><button data-team="${h.id}">Masuk Slot ${selectedTeamSlot+1}</button> <button data-awaken="${h.id}">${h.displayAwaken?'Normal':'Awaken'}</button></div></div>`;}).join('');
+  openModal('HEROES CEO — 30 KARAKTER',`<p>Pilih slot tim, lalu tekan <b>Masuk Slot</b> pada karakter. Role: ${Object.values(ROLES).map(r=>r.icon+' '+r.name).join(' • ')}<br>Rarity: ${Object.values(RARITY_TIERS).map(r=>'★'.repeat(r.stars)+' '+r.name).join(' • ')}</p><p>${slotButtons}</p><div class="roster-grid">${cards}</div>`);
+  document.querySelectorAll('[data-slot]').forEach(btn=>btn.onclick=()=>{selectedTeamSlot=Number(btn.dataset.slot);document.querySelector('[data-menu="Heroes"]').click();});
+  document.querySelectorAll('[data-team]').forEach(btn=>btn.onclick=()=>{const id=btn.dataset.team;const existing=teamIds.indexOf(id);if(existing>=0&&existing!==selectedTeamSlot){teamIds[existing]=teamIds[selectedTeamSlot];}teamIds[selectedTeamSlot]=id;makeActiveHeroes(true);persist();buildCards();updateUI();document.querySelector('[data-menu="Heroes"]').click();});
+  document.querySelectorAll('[data-awaken]').forEach(btn=>btn.onclick=()=>{const h=roster.find(x=>x.id===btn.dataset.awaken);h.displayAwaken=!h.displayAwaken;awakenDisplay[h.id]=h.displayAwaken;makeActiveHeroes(true);persist();buildCards();document.querySelector('[data-menu="Heroes"]').click();});
+ }
  else if(m==='Bag')openModal('BAG',`<p>🪙 Koin: <b>${fmt(coins)}</b></p><p>◆ Permata: <b>${fmt(gems)}</b></p><p>💎 Diamond: <b>${fmt(diamonds)}</b></p>`+ITEMS.map(i=>`<p>${i.icon} <b>${i.name}</b> — ${i.description}</p>`).join(''));
  else if(m==='Pets')openModal('PETS','<p>🥚 Telur pet belum menetas.</p><p>Nanti pet bisa membantu hero menyerang dan memberi bonus HP.</p>');
  else if(m==='Guild')openModal('GUILD & RAID','<p>♜ Guild CEO</p><p>Anggota: CEO, Thanatos, Oroboros, wan, Anthares.</p>'+RAIDS.map(r=>`<p>${r.icon} <b>${r.name}</b> — ${r.description}<br>Hadiah: ${r.reward}</p>`).join(''));
- else if(m==='Shop')openModal('SUMMON',`<p>✦ <b>${SUMMON_BANNER.name}</b></p><p>Biaya: ${SUMMON_BANNER.cost} ◆ • Pity: <b>${pity}/${SUMMON_BANNER.hardPity}</b></p><p>${SUMMON_BANNER.featuredHeroId?'Karakter limited dijamin saat pity penuh.':'Banner limited berikutnya akan memakai pity yang sudah terkumpul.'}</p><p>Semua mata uang di versi ini gratis dari bermain. Tidak ada pembelian uang asli.</p>`);
+ else if(m==='Shop')openModal('SUMMON',`<p>✦ <b>${SUMMON_BANNER.name}</b></p><p>Biaya: ${SUMMON_BANNER.cost} ◆ • Pity: <b>${pity}/${SUMMON_BANNER.hardPity}</b></p><p>Rate: ${Object.values(RARITY_TIERS).map(r=>'★'.repeat(r.stars)+' '+r.name+' '+((SUMMON_BANNER.rates[r.stars]||0)*100)+'%').join(' • ')}</p><p>Karakter limited Divine dijamin saat pity penuh. Duplikat menambah level dan progres bintang sampai 7★ Divine.</p><p>Semua mata uang di versi ini gratis dari bermain. Tidak ada pembelian uang asli.</p>`);
  else openModal('EVENT & STORY',EVENTS.map(e=>`<p>${e.icon} <b>${e.name}</b> — ${e.description}</p>`).join('')+STORY_CHAPTERS.map(c=>`<p>📖 <b>${c.title}</b> — ${c.summary}</p>`).join(''));
 });
 
