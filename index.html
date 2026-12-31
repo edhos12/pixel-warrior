@@ -6,23 +6,25 @@
 <meta name="theme-color" content="#09040d">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Pixel Warrior</title>
-<link rel="stylesheet" href="./css/style.css?v=20261231-ui55">
+<link rel="stylesheet" href="./css/style.css?v=20261231-ui56">
 <style>
-.side{gap:5px!important}.side button{height:66px!important;overflow:visible!important}.menu-img{height:66px!important;object-fit:contain!important;background:rgba(20,12,35,.55)!important}
-.crystal{display:block!important;width:44px!important;height:44px!important;margin:2px auto 4px!important;background:linear-gradient(135deg,#fff7ad,#fde047 35%,#f59e0b 70%,#b45309)!important;clip-path:polygon(50% 0,88% 28%,72% 100%,28% 100%,12% 28%)!important;filter:drop-shadow(0 0 12px rgba(255,240,160,1))!important}
+.side{gap:6px!important}.side button{height:60px!important;overflow:visible!important}.menu-img{height:60px!important;object-fit:contain!important;background:rgba(20,12,35,.55)!important}
+.crystal{display:block!important;width:38px!important;height:42px!important;margin:2px auto 4px!important;background:linear-gradient(135deg,#fef3c7,#f59e0b 45%,#92400e)!important;clip-path:polygon(50% 0,90% 30%,50% 100%,10% 30%)!important;filter:drop-shadow(0 0 12px rgba(255,240,160,1))!important}
 @media (orientation:portrait){.side button{height:44px!important}.menu-img{height:44px!important}.crystal{width:34px!important;height:34px!important}}
 @media (orientation:landscape) and (max-height:520px){.side{gap:2px!important}.side button{height:35px!important}.menu-img{height:35px!important}.crystal{width:27px!important;height:27px!important}}
+.cards{height:150px!important}.summon{height:150px!important;padding:7px 6px 10px!important}.summon small{line-height:1.15!important;margin-top:2px!important}.friends{bottom:160px!important}
+@media (orientation:landscape) and (max-height:520px){.cards{height:90px!important}.summon{height:90px!important}.friends{bottom:98px!important}}
 </style>
 </head>
 <body>
 <main id="stage">
 <canvas id="game" width="1280" height="720"></canvas>
-<div class="compass" aria-hidden="true"><img src="./assets/icons/compass.webp?v=20261231-ui55" alt=""></div>
+<div class="compass" aria-hidden="true"><img src="./assets/icons/compass.webp?v=20261231-ui56" alt=""></div>
 
 <section class="topbar">
   <div class="panel levelbox"><div class="lv">Lv <span id="playerLv">13</span></div><div class="xpwrap"><div class="xptext" id="xpText">2.199 / 2.513 XP</div><div class="xpbar"><div class="xpfill" id="xpFill"></div></div></div></div>
   <div class="panel wavebox"><div class="wave">WAVE <span id="waveNum">1</span></div><div class="wavesub"><span>BEST <span id="bestWave">1</span></span><span class="bosssoon" id="bossText">BOSS IN 4</span><span>🔥 <span id="power">10.984</span></span></div></div>
-  <div class="panel currency"><span class="money"><img class="money-icon" src="./assets/icons/diamond.webp?v=20261231-ui55" alt=""><span id="gems">500</span></span><span class="money"><img class="money-icon" src="./assets/icons/coin.webp?v=20261231-ui55" alt=""><span id="coinsTop">0</span></span><button class="plus" id="plusBtn" aria-label="Tambah mata uang"><img src="./assets/icons/plus.webp?v=20261231-ui55" alt=""></button></div>
+  <div class="panel currency"><span class="money"><img class="money-icon" src="./assets/icons/diamond.webp?v=20261231-ui56" alt=""><span id="gems">500</span></span><span class="money"><img class="money-icon" src="./assets/icons/coin.webp?v=20261231-ui56" alt=""><span id="coinsTop">0</span></span><button class="plus" id="plusBtn" aria-label="Tambah mata uang"><img src="./assets/icons/plus.webp?v=20261231-ui56" alt=""></button></div>
 </section>
 
 <section class="controls">
@@ -30,18 +32,18 @@
 </section>
 
 <nav class="side">
-  <button class="play" data-menu="Play" aria-label="ADVENTURE"><img class="menu-img" src="./assets/icons/adventure.webp?v=20261231-ui55" alt="ADVENTURE"></button>
-  <button class="heroesb" data-menu="Heroes" aria-label="SQUAD"><img class="menu-img" src="./assets/icons/squad.webp?v=20261231-ui55" alt="SQUAD"><i class="dot">1</i></button>
-  <button class="bagb" data-menu="Bag" aria-label="VAULT"><img class="menu-img" src="./assets/icons/vault.webp?v=20261231-ui55" alt="VAULT"></button>
-  <button class="petsb" data-menu="Pets" aria-label="FAMILIARS"><img class="menu-img" src="./assets/icons/familiars.webp?v=20261231-ui55" alt="FAMILIARS"></button>
-  <button class="guildb" data-menu="Guild" aria-label="CLAN"><img class="menu-img" src="./assets/icons/clan.webp?v=20261231-ui55" alt="CLAN"></button>
-  <button class="moreb" data-menu="More" aria-label="BAZAAR"><img class="menu-img" src="./assets/icons/bazaar.webp?v=20261231-ui55" alt="BAZAAR"></button>
-  <button class="shopb" data-menu="Shop" aria-label="TOME"><img class="menu-img" src="./assets/icons/tome.webp?v=20261231-ui55" alt="TOME"></button>
+  <button class="play" data-menu="Play" aria-label="ADVENTURE"><img class="menu-img" src="./assets/icons/adventure.webp?v=20261231-ui56" alt="ADVENTURE"></button>
+  <button class="heroesb" data-menu="Heroes" aria-label="SQUAD"><img class="menu-img" src="./assets/icons/squad.webp?v=20261231-ui56" alt="SQUAD"><i class="dot">1</i></button>
+  <button class="bagb" data-menu="Bag" aria-label="VAULT"><img class="menu-img" src="./assets/icons/vault.webp?v=20261231-ui56" alt="VAULT"></button>
+  <button class="petsb" data-menu="Pets" aria-label="FAMILIARS"><img class="menu-img" src="./assets/icons/familiars.webp?v=20261231-ui56" alt="FAMILIARS"></button>
+  <button class="guildb" data-menu="Guild" aria-label="CLAN"><img class="menu-img" src="./assets/icons/clan.webp?v=20261231-ui56" alt="CLAN"></button>
+  <button class="moreb" data-menu="More" aria-label="BAZAAR"><img class="menu-img" src="./assets/icons/bazaar.webp?v=20261231-ui56" alt="BAZAAR"></button>
+  <button class="shopb" data-menu="Shop" aria-label="TOME"><img class="menu-img" src="./assets/icons/tome.webp?v=20261231-ui56" alt="TOME"></button>
 </nav>
 
 <section class="rightinfo">
-  <div class="panel players"><img class="mini-icon" src="./assets/icons/players.webp?v=20261231-ui55" alt=""> PLAYERS <b>3</b></div>
-  <div class="panel stats"><img class="mini-icon" src="./assets/icons/stats.webp?v=20261231-ui55" alt=""> STATS&nbsp;⌄</div>
+  <div class="panel players"><img class="mini-icon" src="./assets/icons/players.webp?v=20261231-ui56" alt=""> PLAYERS <b>3</b></div>
+  <div class="panel stats"><img class="mini-icon" src="./assets/icons/stats.webp?v=20261231-ui56" alt=""> STATS&nbsp;⌄</div>
 </section>
 <div class="panel friends">👥 FRIENDS&nbsp;&nbsp;<span>+0%</span>&nbsp;<b>◆</b></div>
 
@@ -53,6 +55,6 @@
 <div class="modal" id="modal"><div class="modalbox"><h2 id="modalTitle"></h2><div id="modalBody"></div><button id="modalClose">TUTUP</button></div></div>
 </main>
 
-<script type="module" src="./js/main.js?v=20261231-ui55"></script>
+<script type="module" src="./js/main.js?v=20261231-ui56"></script>
 </body>
 </html>
