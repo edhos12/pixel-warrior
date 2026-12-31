@@ -179,3 +179,65 @@ canvas{width:100dvw;height:100dvh}
 canvas#game{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%;background:transparent}
 .topbar,.controls,.side,.rightinfo,.friends,.cards,.summon,.compass{z-index:10}
 .banner{z-index:12}.toast{z-index:13}.modal{z-index:20}
+
+/* UI v4 — vibrant ornate fantasy, closer to reference hierarchy */
+#stage{background-image:url('../assets/backgrounds/japanese-town-night.webp?v=20261231-ui4')}
+.compass{left:8px;top:8px;width:98px;height:98px;font-size:42px;background:radial-gradient(circle at 50% 42%,#7dd3fc 0 12%,#1d4ed8 13% 29%,#f4c95d 30% 36%,#5b3413 37% 52%,#c9973f 53% 61%,#2b1d12 62%);border:4px solid #f4c95d}
+.topbar{left:118px;right:12px;top:12px;height:70px;gap:16px;grid-template-columns:minmax(270px,1fr) minmax(340px,1.18fr) minmax(330px,1fr)}
+.panel{border:3px solid #f0bd55;background:linear-gradient(180deg,#3b2a72,#1b1749 58%,#120f38);box-shadow:inset 0 0 0 2px rgba(255,235,170,.32),inset 0 -14px 22px rgba(0,0,0,.38),0 5px 0 rgba(0,0,0,.55),0 8px 22px rgba(0,0,0,.35)}
+.levelbox{clip-path:polygon(3% 0,97% 0,100% 22%,100% 78%,97% 100%,3% 100%,0 78%,0 22%)}
+.lv{clip-path:polygon(50% 0,92% 14%,100% 48%,82% 88%,50% 100%,18% 88%,0 48%,8% 14%);border:0;padding:13px 15px;background:linear-gradient(#8b5cf6,#4c1d95);font-size:19px}
+.xptext{font-size:15px}.xpbar{height:15px}
+.wavebox{background:linear-gradient(180deg,#7f1d1d,#451313 58%,#2b0d18);clip-path:polygon(7% 0,93% 0,100% 28%,96% 100%,4% 100%,0 28%);padding:5px 54px 7px}
+.wavebox:before{content:"🔥🪽";left:4px;top:8px;font-size:27px;transform:scaleX(-1)}
+.wavebox:after{content:"🪽🔥";right:4px;top:8px;font-size:27px}
+.wave{font-size:39px;line-height:.95}.wavesub{font-size:13px;padding:0 4px}
+.currency{clip-path:polygon(3% 0,97% 0,100% 25%,100% 75%,97% 100%,3% 100%,0 75%,0 25%);font-size:21px;padding:8px 12px 8px 22px}
+.money-icon{width:34px;height:34px;font-size:29px}.plus{width:38px;height:38px;font-size:24px}
+.controls{top:92px;gap:12px}.controls button{min-width:150px;padding:10px 20px;font-size:17px;clip-path:polygon(7% 0,93% 0,100% 50%,93% 100%,7% 100%,0 50%);border:0;box-shadow:0 5px 0 rgba(0,0,0,.55)}
+#fullBtn{min-width:56px;clip-path:none;border:2px solid #f0bd55;border-radius:10px}
+.side{left:8px;top:112px;gap:5px}
+.side button{width:104px;height:66px;border:0;background:transparent;box-shadow:none;overflow:visible;padding:0}
+.side .icon{width:58px;height:42px;font-size:30px;border:3px solid #f0bd55;border-radius:50% 50% 44% 44%;background:radial-gradient(circle at 50% 28%,rgba(255,255,255,.42),transparent 42%),linear-gradient(180deg,#5b4a9e,#241a55);box-shadow:inset 0 0 0 2px rgba(255,235,170,.28),0 4px 0 rgba(0,0,0,.55)}
+.side .play .icon{background:radial-gradient(circle at 50% 28%,rgba(255,255,255,.45),transparent 42%),linear-gradient(180deg,#ef4444,#7f1d1d)}
+.side .heroesb .icon{background:radial-gradient(circle at 50% 28%,rgba(255,255,255,.45),transparent 42%),linear-gradient(180deg,#f59e0b,#92400e)}
+.side .bagb .icon{background:radial-gradient(circle at 50% 28%,rgba(255,255,255,.45),transparent 42%),linear-gradient(180deg,#b45309,#451a03)}
+.side .petsb .icon{background:radial-gradient(circle at 50% 28%,rgba(255,255,255,.45),transparent 42%),linear-gradient(180deg,#10b981,#064e3b)}
+.side .guildb .icon{background:radial-gradient(circle at 50% 28%,rgba(255,255,255,.45),transparent 42%),linear-gradient(180deg,#38bdf8,#1e3a8a)}
+.side .moreb .icon{background:radial-gradient(circle at 50% 28%,rgba(255,255,255,.45),transparent 42%),linear-gradient(180deg,#a855f7,#581c87)}
+.side .shopb .icon{background:radial-gradient(circle at 50% 28%,rgba(255,255,255,.45),transparent 42%),linear-gradient(180deg,#92400e,#451a03)}
+.side-label{margin-top:-3px;min-width:92px;padding:3px 8px;font-size:11px;letter-spacing:.05em;background:linear-gradient(90deg,#2b1d12,#7c4a16 18%,#2e245e 50%,#7c4a16 82%,#2b1d12);border:2px solid #f0bd55;border-radius:5px;box-shadow:0 3px 0 rgba(0,0,0,.55)}
+.side .dot{right:2px;top:0}
+.rightinfo{top:92px;right:12px}.players,.stats{min-width:154px;padding:8px 12px;font-size:15px;clip-path:polygon(6% 0,94% 0,100% 50%,94% 100%,6% 100%,0 50%)}
+.friends{left:120px;bottom:142px;padding:8px 14px;font-size:15px;border-radius:8px}
+.cards{left:120px;right:150px;bottom:10px;height:124px;gap:10px}
+.card{padding:10px 11px 9px 78px;background:linear-gradient(135deg,#2e2a72,#17123d 62%,#100d2e);border:3px solid #f0bd55;border-radius:12px}
+.card.dead{filter:grayscale(.55) brightness(.72)}
+.portrait{left:8px;top:8px;width:62px;height:calc(100% - 16px);border:2px solid #f0bd55;background:radial-gradient(circle at 50% 30%,#5b4a9e,#17123d 75%)}
+.portrait img{background:transparent}
+.hero-name{font-size:16px}.hero-role{font-size:11px;color:#dbeafe}.stars{font-size:14px}.hero-lv{font-size:13px}
+.hpbar,.skillbar{height:14px;margin-top:4px}.bartext{font-size:10px}.skilltext{font-size:12px;margin-top:3px}
+.summon{right:10px;bottom:10px;width:130px;height:124px;font-size:19px;border:3px solid #fff0b3;background:radial-gradient(circle at 50% 22%,#fff7ad,#facc15 42%,#f59e0b 72%,#b45309)}
+.summon .orb{display:block;font-size:46px;line-height:.95;color:#fff7ad;transform:rotate(45deg);text-shadow:0 0 16px #fff,0 3px 0 #92400e}
+.summon small{font-size:12px}
+.banner{font-size:46px;text-shadow:0 4px 0 #7c2d12,0 0 22px rgba(250,204,21,.65)}
+@media (orientation:portrait){
+ .compass{width:56px;height:56px}.topbar{left:70px;right:8px;top:8px;height:auto;gap:6px}
+ .wave{font-size:24px}.wavebox{padding:5px 28px}.wavebox:before,.wavebox:after{font-size:17px}
+ .controls{top:142px;gap:6px}.controls button{min-width:0;font-size:13px;padding:8px 12px}
+ .side{top:188px;left:6px;gap:3px}.side button{width:64px;height:50px}.side .icon{width:38px;height:29px;font-size:19px;border-width:2px}.side-label{min-width:60px;font-size:7px;padding:2px 3px}
+ .rightinfo{top:188px}.players,.stats{min-width:108px;font-size:11px;padding:6px 8px}
+ .cards{left:76px;right:94px;height:142px}.card{padding:7px 7px 6px 52px}.portrait{width:42px}.hero-name{font-size:11px}.hero-role{font-size:8px}.stars{font-size:11px}
+ .summon{width:82px;height:142px;font-size:14px}.summon .orb{font-size:34px}
+}
+@media (orientation:landscape) and (max-height:520px){
+ .compass{width:50px;height:50px}.topbar{left:64px;right:6px;top:6px;height:44px;gap:6px}
+ .lv{font-size:13px;padding:8px 9px}.xptext{font-size:10px}.wave{font-size:23px}.wavebox{padding:3px 34px}.wavebox:before,.wavebox:after{font-size:16px;top:5px}.wavesub{font-size:9px}
+ .currency{font-size:14px;padding:4px 7px 4px 12px}.money-icon{width:22px;height:22px;font-size:19px}.plus{width:27px;height:27px;font-size:17px}
+ .controls{top:54px;gap:6px}.controls button{min-width:96px;font-size:12px;padding:6px 10px}#fullBtn{min-width:42px}
+ .side{left:5px;top:58px;gap:2px}.side button{width:56px;height:38px}.side .icon{width:34px;height:24px;font-size:16px;border-width:2px}.side-label{min-width:54px;font-size:6px;padding:1px 2px}
+ .rightinfo{top:54px}.players,.stats{min-width:108px;font-size:11px;padding:5px 7px}
+ .friends{left:66px;bottom:90px;font-size:11px;padding:5px 8px}
+ .cards{left:66px;right:106px;height:80px}.card{padding:5px 6px 5px 48px}.portrait{width:40px}.hero-name{font-size:11px}.hero-role{display:none}.stars{font-size:10px}
+ .summon{width:94px;height:80px;font-size:13px}.summon .orb{font-size:27px}.summon small{font-size:8px}
+}
