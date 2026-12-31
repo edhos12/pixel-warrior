@@ -181,7 +181,7 @@ canvas#game{position:absolute;inset:0;z-index:1;display:block;width:100%;height:
 .banner{z-index:12}.toast{z-index:13}.modal{z-index:20}
 
 /* UI v4 — vibrant ornate fantasy, closer to reference hierarchy */
-#stage{background-image:url('../assets/backgrounds/japanese-town-night.webp?v=20261231-ui42')}
+#stage{background-image:url('../assets/backgrounds/japanese-town-night.webp?v=20261231-ui5')}
 .compass{left:8px;top:8px;width:98px;height:98px;font-size:42px;background:radial-gradient(circle at 50% 42%,#7dd3fc 0 12%,#1d4ed8 13% 29%,#f4c95d 30% 36%,#5b3413 37% 52%,#c9973f 53% 61%,#2b1d12 62%);border:4px solid #f4c95d}
 .topbar{left:118px;right:12px;top:12px;height:70px;gap:16px;grid-template-columns:minmax(270px,1fr) minmax(340px,1.18fr) minmax(330px,1fr)}
 .panel{border:3px solid #f0bd55;background:linear-gradient(180deg,#3b2a72,#1b1749 58%,#120f38);box-shadow:inset 0 0 0 2px rgba(255,235,170,.32),inset 0 -14px 22px rgba(0,0,0,.38),0 5px 0 rgba(0,0,0,.55),0 8px 22px rgba(0,0,0,.35)}
@@ -249,3 +249,16 @@ canvas#game{position:absolute;inset:0;z-index:1;display:block;width:100%;height:
 /* UI v4.2 — pity line fully inside Summon */
 .cards{height:140px}.summon{height:140px;padding:7px 6px 9px}.summon .orb{font-size:40px}.summon small{display:block;line-height:1.18}
 @media (orientation:landscape) and (max-height:520px){.cards{height:88px}.summon{height:88px;padding:5px}.summon .orb{font-size:24px}}
+
+/* UI v5 — reference icons installed, grounded characters */
+.compass{overflow:hidden;padding:0;background:#1b1749}.compass img{width:100%;height:100%;object-fit:cover;display:block}
+.side{top:112px;gap:2px}.side button{width:112px;height:54px;padding:0;background:transparent;border:0;box-shadow:none;overflow:visible}
+.menu-img{width:112px;height:54px;object-fit:cover;display:block;border-radius:8px;filter:drop-shadow(0 4px 3px rgba(0,0,0,.55))}
+.side .dot{right:0;top:0}
+.money-icon{width:34px;height:34px;object-fit:cover;border-radius:7px;display:inline-block}
+.plus{overflow:hidden;padding:0}.plus img{width:100%;height:100%;object-fit:cover;display:block}
+.mini-icon{width:24px;height:24px;object-fit:cover;border-radius:5px;vertical-align:-6px}
+.friends{bottom:146px}.cards{height:132px}.summon{height:132px}
+.orb-img{width:54px;height:48px;object-fit:cover;border-radius:9px;display:block;margin:0 auto 1px;filter:drop-shadow(0 0 10px rgba(255,240,160,.9))}
+@media (orientation:portrait){.side{top:188px}.side button{width:68px;height:36px}.menu-img{width:68px;height:36px}}
+@media (orientation:landscape) and (max-height:520px){.side{top:56px;gap:1px}.side button{width:58px;height:31px}.menu-img{width:58px;height:31px}.cards{height:86px}.summon{height:86px}.orb-img{width:34px;height:28px}.friends{bottom:94px}}
