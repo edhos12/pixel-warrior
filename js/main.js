@@ -14,7 +14,7 @@ import { loadSave, saveGame } from './save.js';
 const enemySpritePaths=[...ENEMIES.map(e=>e.asset),BOSS.asset];
 const spriteImages=[...HEROES.map(()=>null),...enemySpritePaths.map(src=>{const img=new Image();img.src=src;return img;})];
 const heroNormalImages={},heroAwakenImages={};
-const backgroundImage=new Image();backgroundImage.onload=()=>queueResizeCanvas();backgroundImage.src='./assets/backgrounds/japanese-town-night.webp?v=20261231-ui52';
+const backgroundImage=new Image();backgroundImage.onload=()=>queueResizeCanvas();backgroundImage.src='./assets/backgrounds/japanese-town-night.webp?v=20261231-ui53';
 HEROES.forEach(h=>{const normal=new Image();normal.src=h.assetNormal;heroNormalImages[h.id]=normal;const awaken=new Image();awaken.src=h.assetAwaken;heroAwakenImages[h.id]=awaken;});
 const heroDefs=HEROES;
 const enemyTypes=ENEMIES;
