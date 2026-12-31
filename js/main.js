@@ -14,7 +14,7 @@ import { loadSave, saveGame } from './save.js';
 const enemySpritePaths=[...ENEMIES.map(e=>e.asset),BOSS.asset];
 const spriteImages=[...HEROES.map(()=>null),...enemySpritePaths.map(src=>{const img=new Image();img.src=src;return img;})];
 const heroNormalImages={},heroAwakenImages={};
-const backgroundImage=new Image();backgroundImage.onload=()=>queueResizeCanvas();backgroundImage.src='./assets/backgrounds/japanese-town-night.webp?v=20261231-ui5';
+const backgroundImage=new Image();backgroundImage.onload=()=>queueResizeCanvas();backgroundImage.src='./assets/backgrounds/japanese-town-night.webp?v=20261231-ui51';
 HEROES.forEach(h=>{const normal=new Image();normal.src=h.assetNormal;heroNormalImages[h.id]=normal;const awaken=new Image();awaken.src=h.assetAwaken;heroAwakenImages[h.id]=awaken;});
 const heroDefs=HEROES;
 const enemyTypes=ENEMIES;
@@ -362,8 +362,8 @@ function drawEffects(layer){
    ctx.fillStyle='#f97316';ctx.beginPath();ctx.arc(xx,yy,17*z,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(xx,yy,8*z,0,Math.PI*2);ctx.fill();
    if(t>.82)addEffect('ring',e.x,e.y+82,'#f97316',{life:.35,size:1.3});
   }else if(e.type==='beam'&&e.target){
-   const dx=e.target.x-e.x,dy=(e.target.y-charH*.42)-e.y;ctx.strokeStyle=e.color;ctx.lineWidth=13*z*a;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(dx,dy);ctx.stroke();
-   ctx.strokeStyle='#fff';ctx.lineWidth=5*z*a;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(dx,dy);ctx.stroke();
+   const dx=e.target.x-e.x,dy=(e.target.y-charH*.42)-e.y;ctx.strokeStyle=e.color;ctx.lineWidth=8*z*a;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(dx,dy);ctx.stroke();
+   ctx.strokeStyle='#fff';ctx.lineWidth=3*z*a;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(dx,dy);ctx.stroke();
   }
   ctx.restore();
  }
