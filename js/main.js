@@ -14,7 +14,7 @@ import { loadSave, saveGame } from './save.js';
 const enemySpritePaths=[...ENEMIES.map(e=>e.asset),BOSS.asset];
 const spriteImages=[...HEROES.map(()=>null),...enemySpritePaths.map(src=>{const img=new Image();img.src=src;return img;})];
 const heroNormalImages={},heroAwakenImages={};
-const backgroundImage=new Image();backgroundImage.onload=()=>queueResizeCanvas();backgroundImage.src='./assets/backgrounds/japanese-town-night.webp?v=20261231-ui54';
+const backgroundImage=new Image();backgroundImage.onload=()=>queueResizeCanvas();backgroundImage.src='./assets/backgrounds/japanese-town-night.webp?v=20261231-ui55';
 HEROES.forEach(h=>{const normal=new Image();normal.src=h.assetNormal;heroNormalImages[h.id]=normal;const awaken=new Image();awaken.src=h.assetAwaken;heroAwakenImages[h.id]=awaken;});
 const heroDefs=HEROES;
 const enemyTypes=ENEMIES;
@@ -445,7 +445,7 @@ function updateUI(){
  $('playerLv').textContent=playerLv;$('xpText').textContent=fmt(xp)+' / '+fmt(xpNeed)+' XP';
  $('xpFill').style.width=clamp(xp/xpNeed*100,0,100)+'%';
  $('power').textContent=fmt(heroes.reduce((s,h)=>s+h.atk*8+h.maxHp*.35,0));
- $('summonBtn').innerHTML='<span class="orb">✦</span><br>SUMMON<small>'+SUMMON_BANNER.cost+' ◆ • PITY '+pity+'/'+SUMMON_BANNER.hardPity+'</small>';
+ $('summonBtn').innerHTML='<span class="crystal" aria-hidden="true"></span><br>SUMMON<small>'+SUMMON_BANNER.cost+' ◆ • PITY '+pity+'/'+SUMMON_BANNER.hardPity+'</small>';
  updateCards();
 }
 
