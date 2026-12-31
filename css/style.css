@@ -136,3 +136,40 @@ button:active{transform:translateY(.15cqw)}
  .controls{top:52px}.side{left:6px;top:58px;gap:3px}.side button{width:52px;height:36px;font-size:7px;border-radius:8px}.side .icon{font-size:15px}
  .rightinfo{top:52px}.friends{left:64px;bottom:88px}.cards{left:64px;right:104px;height:76px}.card{padding-left:46px}.portrait{width:38px}
 }
+
+/* Reference-matched controls: original shapes, same information hierarchy */
+.compass{background:radial-gradient(circle,#28507f 0 31%,#d9a441 32% 38%,#2b1d12 39% 55%,#8a5a22 56% 64%,#3a2413 65%)}
+.currency{justify-content:space-between;padding-left:18px;padding-right:10px}
+.money{display:flex;align-items:center;gap:8px;color:#fff;text-shadow:0 2px 2px #000}
+.money-icon{font-style:normal;display:grid;place-items:center;width:25px;height:25px}
+.diamond-icon{color:#7dd3fc;font-size:27px;text-shadow:0 0 9px #38bdf8,0 2px 2px #000}
+.coin-icon{color:#fbbf24;font-size:25px;text-shadow:inset 0 0 0 2px #92400e,0 0 8px rgba(251,191,36,.8),0 2px 2px #000}
+.plus{width:34px;height:34px;border:2px solid #fef08a;border-radius:9px;background:linear-gradient(#facc15,#d97706);color:#451a03;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 3px 0 #000}
+.side button{display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:visible}
+.side .icon{width:42px;height:32px;display:grid;place-items:center;border:2px solid rgba(255,226,150,.75);border-radius:50% 50% 42% 42%;background:radial-gradient(circle at 50% 32%,rgba(255,255,255,.28),rgba(0,0,0,.22) 68%);filter:drop-shadow(0 3px 2px rgba(0,0,0,.65))}
+.side-label{display:block;margin-top:3px;padding:2px 7px;border-radius:99px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.42),transparent);text-shadow:0 2px 2px #000}
+.side .play .icon{color:#fecaca}.side .heroesb .icon{color:#fde68a}.side .bagb .icon{color:#fcd34d}.side .petsb .icon{color:#6ee7b7}.side .guildb .icon{color:#bfdbfe}.side .moreb .icon{color:#e9d5ff}.side .shopb .icon{color:#fde68a}
+.side .dot{width:19px;height:19px;display:grid;place-items:center;font-style:normal;font-size:11px;color:#fff;right:-5px;top:-5px;box-shadow:0 2px 5px rgba(0,0,0,.6)}
+.controls button{min-width:132px;font-size:15px;letter-spacing:.03em}
+#fullBtn{min-width:52px}
+.rightinfo .players,.rightinfo .stats{min-width:142px;text-align:center}
+.friends b{color:#7dd3fc}
+.card .skilltext:before{content:"+ "}
+.summon .orb{font-size:42px}
+@media (orientation:portrait){
+ .currency{font-size:15px}.money-icon{width:20px;height:20px}.diamond-icon{font-size:22px}.coin-icon{font-size:20px}.plus{width:28px;height:28px}
+ .side .icon{width:30px;height:24px;font-size:16px}.side-label{font-size:7px;padding:1px 3px}.controls button{min-width:0;font-size:12px;padding:8px 10px}
+ .rightinfo .players,.rightinfo .stats{min-width:104px;font-size:11px}
+}
+@media (orientation:landscape) and (max-height:520px){
+ .currency{font-size:14px}.money{gap:5px}.money-icon{width:18px;height:18px}.diamond-icon{font-size:20px}.coin-icon{font-size:18px}.plus{width:26px;height:26px}
+ .side .icon{width:28px;height:21px;font-size:14px}.side-label{font-size:6px;padding:1px 2px}.controls button{min-width:92px;font-size:12px;padding:6px 9px}#fullBtn{min-width:42px}
+ .rightinfo .players,.rightinfo .stats{min-width:108px}
+}
+
+/* Rotation-safe full viewport */
+html,body,#stage{width:100dvw;height:100dvh;min-width:100dvw;min-height:100dvh}
+#stage{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+canvas{width:100dvw;height:100dvh}
+@media (orientation:portrait){#stage{container-type:size}.cards{grid-template-columns:1fr 1fr}.side{flex-direction:column}}
+@media (orientation:landscape){#stage{container-type:size}.cards{grid-template-columns:repeat(4,1fr)}.side{flex-direction:column}}
