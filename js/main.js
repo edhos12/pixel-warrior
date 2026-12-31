@@ -33,16 +33,23 @@ function layoutPositions(){
 }
 function resizeCanvas(){
  const stage=document.getElementById('stage'),rect=stage.getBoundingClientRect();
- W=Math.max(320,rect.width);H=Math.max(320,rect.height);portrait=H>W;
+ W=Math.max(320,rect.width);H=Math.max(320,rect.height);portrait=H>W;document.documentElement.dataset.orientation=portrait?'portrait':'landscape';
  const dpr=Math.min(window.devicePixelRatio||1,2);
  canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);canvas.dataset.dpr=dpr;
  unit=clamp(Math.min(W,H)/420,.72,1.35);fxScale=unit;
  charH=clamp(Math.min(W,H)*(portrait?.30:.34),92,168);
  layoutPositions();
 }
-window.addEventListener('resize',resizeCanvas);
-window.addEventListener('orientationchange',()=>setTimeout(resizeCanvas,80));
-if(window.visualViewport)window.visualViewport.addEventListener('resize',resizeCanvas);
+let resizeQueued=false;
+function queueResizeCanvas(){
+ if(resizeQueued)return;resizeQueued=true;
+ requestAnimationFrame(()=>{resizeQueued=false;resizeCanvas();setTimeout(resizeCanvas,90);setTimeout(resizeCanvas,280);});
+}
+window.addEventListener('resize',queueResizeCanvas);
+window.addEventListener('orientationchange',queueResizeCanvas);
+screen.orientation?.addEventListener?.('change',queueResizeCanvas);
+document.addEventListener('fullscreenchange',queueResizeCanvas);
+if(window.visualViewport)window.visualViewport.addEventListener('resize',queueResizeCanvas);
 
 const save=loadSave();
 let wave=save.wave||1,best=save.best||1,gems=save.gems??500,diamonds=save.diamonds??165549,coins=save.coins||0;
@@ -428,8 +435,8 @@ function updateUI(){
  updateCards();
 }
 
-$('fullBtn').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen({navigationUI:'hide'});setTimeout(resizeCanvas,120);}catch(e){toast('Browser ini belum mengizinkan layar penuh');}};
-$('pauseBtn').onclick=()=>{paused=!paused;$('pauseBtn').textContent=paused?'RESUME':'PAUSE';};
+$('fullBtn').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else{await document.documentElement.requestFullscreen({navigationUI:'hide'});try{screen.orientation?.unlock?.();}catch{}}queueResizeCanvas();}catch(e){toast('Browser ini belum mengizinkan layar penuh');}};
+$('pauseBtn').onclick=()=>{paused=!paused;$('pauseBtn').textContent=paused?'▶ LANJUT':'❚❚  PAUSE';};
 $('speedBtn').onclick=()=>{speed=speed===1?2:speed===2?3:1;$('speedBtn').innerHTML='≫&nbsp; '+speed+'×';toast('Kecepatan '+speed+'×');};
 $('autoBtn').onclick=()=>{auto=!auto;$('autoBtn').classList.toggle('off',!auto);toast(auto?'AUTO skill menyala':'AUTO skill mati — klik kartu hero untuk skill');};
 $('plusBtn').onclick=()=>{gems+=50;toast('+50 ◆ bonus CEO');updateUI();persist();};
