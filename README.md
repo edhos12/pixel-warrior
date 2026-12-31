@@ -35,3 +35,5 @@ Setiap hero mempunyai dua tampilan dari karakter yang sama: normal dan awaken. T
 Menu Heroes menampilkan 30 karakter. Pilih Slot 1–4, lalu tekan Masuk Slot pada karakter untuk mengganti tim battle.
 
 Duplikat dari summon menambah level dan progres bintang; bintang maksimum 7 Divine.
+
+Tampilan memakai background kota penginapan fantasi original di `assets/backgrounds/japanese-town-night.webp` dan UI steampunk-fantasy Pixel Warrior.

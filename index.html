@@ -11,11 +11,12 @@
 <body>
 <main id="stage">
 <canvas id="game" width="1280" height="720"></canvas>
+<div class="compass" aria-hidden="true"><span>✦</span></div>
 
 <section class="topbar">
   <div class="panel levelbox"><div class="lv">Lv <span id="playerLv">13</span></div><div class="xpwrap"><div class="xptext" id="xpText">2.199 / 2.513 XP</div><div class="xpbar"><div class="xpfill" id="xpFill"></div></div></div></div>
   <div class="panel wavebox"><div class="wave">WAVE <span id="waveNum">1</span></div><div class="wavesub"><span>BEST <span id="bestWave">1</span></span><span class="bosssoon" id="bossText">BOSS IN 4</span><span>🔥 <span id="power">10.984</span></span></div></div>
-  <div class="panel currency"><span>◆ <span id="gems">500</span></span><span class="gem">◆ <span id="diamonds">165.549</span></span><button class="plus" id="plusBtn">+</button></div>
+  <div class="panel currency"><span class="gem">💎 <span id="diamonds">165.549</span></span><span class="coin">🪙 <span id="coinsTop">0</span></span><span class="gem-small">◆ <span id="gems">500</span></span><button class="plus" id="plusBtn">+</button></div>
 </section>
 
 <section class="controls">
@@ -23,13 +24,13 @@
 </section>
 
 <nav class="side">
-  <button class="play" data-menu="Play"><span class="icon">⚔</span>PLAY</button>
-  <button class="heroesb" data-menu="Heroes"><span class="icon">👥</span>HEROES<i class="dot"></i></button>
-  <button class="bagb" data-menu="Bag"><span class="icon">🎒</span>BAG<i class="dot"></i></button>
-  <button class="petsb" data-menu="Pets"><span class="icon">🥚</span>PETS<i class="dot"></i></button>
-  <button class="guildb" data-menu="Guild"><span class="icon">♜</span>GUILD</button>
-  <button class="moreb" data-menu="More"><span class="icon">•••</span>MORE</button>
-  <button class="shopb" data-menu="Shop"><span class="icon">◆</span>SHOP</button>
+  <button class="play" data-menu="Play"><span class="icon">⚔</span>ADVENTURE</button>
+  <button class="heroesb" data-menu="Heroes"><span class="icon">🐾</span>SQUAD<i class="dot"></i></button>
+  <button class="bagb" data-menu="Bag"><span class="icon">🧰</span>VAULT<i class="dot"></i></button>
+  <button class="petsb" data-menu="Pets"><span class="icon">◆</span>FAMILIARS<i class="dot"></i></button>
+  <button class="guildb" data-menu="Guild"><span class="icon">🪽</span>CLAN</button>
+  <button class="moreb" data-menu="More"><span class="icon">⚖</span>BAZAAR</button>
+  <button class="shopb" data-menu="Shop"><span class="icon">📖</span>TOME</button>
 </nav>
 
 <section class="rightinfo">
@@ -39,7 +40,7 @@
 <div class="panel friends">👥 FRIENDS&nbsp;&nbsp;<span>+0%</span>&nbsp;◆</div>
 
 <section class="cards" id="cards"></section>
-<button class="summon" id="summonBtn"><span class="orb">✦</span><br>SUMMON<small>100 ◆ • LIMITED!</small></button>
+<button class="summon" id="summonBtn"><span class="orb">◆</span><br>SUMMON<small>100 ◆ • LIMITED!</small></button>
 <div class="banner" id="banner"></div>
 <div class="toast" id="toast"></div>
 
